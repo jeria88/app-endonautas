@@ -411,8 +411,9 @@ class ConsultoriaAgendaYPago(AvisosAlHarness):
         from .consultoria import disponibles
         from .models import ConsultoriaReserva
         r = self.client.get(reverse('consultoria'))
-        # 2026-10-12: la sesión individual solo se vende dentro del plan Inmersión del Círculo.
-        self.assertRedirects(r, 'https://endonautas.cl/circulo/', fetch_redirect_response=False)
+        # 2026-12-05: la consultoría vuelve a venderse suelta, 90 min a $69.990.
+        self.assertContains(r, 'Reservar y pagar $69.990')
+        self.assertContains(r, '90 minutos')
         enviados = self._capturar()
         slot = disponibles()[0]
         r = self.client.post(reverse('consultoria_reservar'), {'inicio': 'no-es-fecha', 'nombre': 'Ana', 'email': 'a@test.cl'})

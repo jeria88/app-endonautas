@@ -1,4 +1,4 @@
-"""Consultoría 1:1 de 60 min ($29.990, MercadoPago) con agenda propia — patrón del checkout del ebook.
+"""Consultoría intrapersonal 1:1 de 90 min ($69.990, MercadoPago) con agenda propia — patrón del checkout del ebook.
 
 Flujo: /consultoria/ muestra los horarios libres (payments/consultoria.py) → el visitante elige,
 deja nombre/email/motivo → reserva 'pending' que aparta el horario 30 min → MercadoPago →
@@ -33,10 +33,6 @@ def _fmt(dt) -> str:
 
 
 def pagina(request):
-    # 2026-10-12: la sesión individual ya no se vende suelta — solo dentro del plan Inmersión
-    # del Círculo (decisión de Franco). La página pública redirige; reservar/retorno siguen vivos
-    # para no romper pagos en curso. Para reactivarla, borrar este return.
-    return redirect('https://endonautas.cl/circulo/')
     slots = disponibles()
     por_dia = {}
     for s in slots:
